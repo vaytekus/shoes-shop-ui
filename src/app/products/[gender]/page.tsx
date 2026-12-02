@@ -1,12 +1,13 @@
 'use client'
 
+import { Suspense } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { useParams, useRouter, useSearchParams } from 'next/navigation'
 import { getProducts } from '@/api/productsApi'
 import { getCategories } from '@/api/categoriesApi'
 import ProductCard from '@/components/products/ProductCard'
 
-export default function GenderPage() {
+function GenderContent() {
   const { gender } = useParams<{ gender: string }>()
   const router = useRouter()
   const searchParams = useSearchParams()
@@ -65,5 +66,13 @@ export default function GenderPage() {
         </>
       )}
     </div>
+  )
+}
+
+export default function GenderPage() {
+  return (
+    <Suspense>
+      <GenderContent />
+    </Suspense>
   )
 }

@@ -1,5 +1,6 @@
 'use client'
 
+import { Suspense } from 'react'
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { Heart } from 'lucide-react'
@@ -14,7 +15,7 @@ import type { ProductVariant, ProductSize } from '@/types'
 import ReviewList from '@/components/reviews/ReviewList'
 import ProductRating from '@/components/reviews/ProductRating'
 
-export default function ProductPage() {
+function ProductContent() {
   const { id } = useParams<{ id: string }>()
   const router = useRouter()
   const searchParams = useSearchParams()
@@ -238,5 +239,13 @@ export default function ProductPage() {
 
       <ReviewList productId={id} />
     </div>
+  )
+}
+
+export default function ProductPage() {
+  return (
+    <Suspense>
+      <ProductContent />
+    </Suspense>
   )
 }
