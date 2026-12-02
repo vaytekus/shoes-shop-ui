@@ -1,12 +1,13 @@
 'use client'
 
+import { Suspense } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { getProducts } from '@/api/productsApi'
 import { getCategories } from '@/api/categoriesApi'
 import ProductCard from '@/components/products/ProductCard'
 
-export default function ProductsPage() {
+function ProductsContent() {
   const router = useRouter()
   const searchParams = useSearchParams()
   const page = Number(searchParams.get('page') ?? '1')
@@ -78,5 +79,13 @@ export default function ProductsPage() {
         </>
       )}
     </div>
+  )
+}
+
+export default function ProductsPage() {
+  return (
+    <Suspense>
+      <ProductsContent />
+    </Suspense>
   )
 }

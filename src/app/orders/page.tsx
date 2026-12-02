@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import { useEffect } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { useAuthStore } from '@/store/authStore'
 import { useRouter } from 'next/navigation'
@@ -36,10 +37,13 @@ export default function OrdersPage() {
     enabled: !!customerId,
   })
 
-  if (!isAuthenticated) {
-    router.replace('/login?from=/orders')
-    return null
-  }
+  useEffect(() => {
+    if (!isAuthenticated) {
+      router.replace('/login?from=/orders')
+    }
+  }, [isAuthenticated, router])
+
+  if (!isAuthenticated) return null
 
   if (isLoading) return <div className="text-center py-20 text-gray-400">Завантаження...</div>
 
