@@ -12,7 +12,7 @@ export default function CitySearch({ value, onChange }: Props) {
   const [query, setQuery] = useState(value?.Description ?? '')
   const [results, setResults] = useState<NpCity[]>([])
   const [open, setOpen] = useState(false)
-  const timer = useRef<ReturnType<typeof setTimeout>>()
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined)
 
   useEffect(() => {
     if (value) setQuery(value.Description)
