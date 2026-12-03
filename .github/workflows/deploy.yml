@@ -31,6 +31,8 @@ jobs:
           context: .
           push: true
           tags: ghcr.io/vaytekus/shoes-ui:latest
+          build-args: |
+            NEXT_PUBLIC_KEYCLOAK_URL=https://auth-shoes.vaitekus.website/realms/shoes-shop
 
       - name: Install cloudflared
         run: |
