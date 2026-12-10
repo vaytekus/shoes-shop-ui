@@ -21,7 +21,7 @@ export default function TopBar() {
 
   return (
     <>
-      <div className="bg-gray-50 border-b border-gray-100 text-xs text-gray-500">
+      <div className="hidden md:block bg-gray-50 border-b border-gray-100 text-xs text-gray-500">
         <div className="max-w-7xl mx-auto px-4 flex items-center justify-between h-9">
           <nav className="flex items-center gap-5">
             {topLinks.map(link => (
