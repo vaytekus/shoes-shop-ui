@@ -70,9 +70,9 @@ export default function ProductCard({ product }: Props) {
             e.stopPropagation()
             toggle({ productId: product.id, productName: product.name, price: product.price, imageUrl: firstImage ?? '', section: product.section ?? 'all', categoryName: product.categoryName ?? 'all' }, authCustomerId)
           }}
-          className="absolute top-2 right-2 p-1.5 rounded-full bg-white/80 hover:bg-white transition-colors"
+          className="absolute top-2 right-2 p-2 rounded-full bg-white/80 hover:bg-white transition-colors"
         >
-          <Heart className={`w-4 h-4 ${inWishlist ? 'fill-red-500 text-red-500' : 'text-gray-400'}`} />
+          <Heart className={`w-5 h-5 ${inWishlist ? 'fill-red-500 text-red-500' : 'text-gray-400'}`} />
         </button>
       </div>
 

@@ -25,8 +25,24 @@ export default function ProfileLayout({ children }: { children: React.ReactNode 
 
   return (
     <div className="flex-1 flex flex-col">
-      <div className="w-full max-w-7xl mx-auto px-4 py-10 flex gap-10">
-        <aside className="w-64 shrink-0">
+      <nav className="md:hidden border-b border-gray-100 flex">
+        {navItems.map(item => (
+          <Link
+            key={item.href}
+            href={item.href}
+            className={`flex-1 py-3 text-sm text-center transition-colors border-b-2 ${
+              pathname === item.href
+                ? 'border-gray-900 text-gray-900 font-medium'
+                : 'border-transparent text-gray-500'
+            }`}
+          >
+            {item.label}
+          </Link>
+        ))}
+      </nav>
+
+      <div className="w-full max-w-7xl mx-auto px-4 py-6 md:py-10 flex gap-10">
+        <aside className="hidden md:block w-64 shrink-0">
           <nav className="flex flex-col">
             {navItems.map(item => (
               <Link

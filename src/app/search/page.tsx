@@ -6,7 +6,7 @@ import { useQuery } from '@tanstack/react-query'
 import { searchProducts } from '@/api/productsApi'
 import SearchProductCard from '@/components/products/SearchProductCard'
 import { useState, useEffect } from 'react'
-import { X, ChevronDown, ChevronUp } from 'lucide-react'
+import { X, ChevronDown, ChevronUp, SlidersHorizontal } from 'lucide-react'
 import type { FacetItem } from '@/types'
 
 function SearchContent() {
@@ -23,6 +23,7 @@ function SearchContent() {
   const page     = Number(searchParams.get('page') ?? '1')
 
   const [inputValue, setInputValue] = useState(q)
+  const [filtersOpen, setFiltersOpen] = useState(false)
   useEffect(() => { setInputValue(q) }, [q])
 
   useEffect(() => {
@@ -119,12 +120,12 @@ function SearchContent() {
 
   return (
     <div className="w-full max-w-7xl mx-auto px-4 py-8">
-      <div className="flex gap-1 mb-6 border-b border-gray-200">
+      <div className="flex gap-1 mb-6 border-b border-gray-200 overflow-x-auto scrollbar-hide">
         {SECTION_TABS.map(tab => (
           <button
             key={tab.value}
             onClick={() => setParam('section', tab.value)}
-            className={`px-5 py-2.5 text-sm font-medium transition-colors border-b-2 -mb-px ${
+            className={`px-5 py-2.5 text-sm font-medium transition-colors border-b-2 -mb-px whitespace-nowrap ${
               section === tab.value
                 ? 'border-gray-900 text-gray-900'
                 : 'border-transparent text-gray-400 hover:text-gray-700'
@@ -135,14 +136,26 @@ function SearchContent() {
         ))}
       </div>
 
-      <div className="mb-6 max-w-xl">
+      <div className="mb-6 flex gap-3">
         <input
           type="text"
           value={inputValue}
           onChange={e => setInputValue(e.target.value)}
           placeholder="Пошук..."
-          className="w-full border border-gray-300 rounded px-4 py-2 text-sm focus:outline-none focus:border-gray-900"
+          className="flex-1 max-w-xl border border-gray-300 rounded px-4 py-2 text-sm focus:outline-none focus:border-gray-900"
         />
+        <button
+          onClick={() => setFiltersOpen(true)}
+          className="md:hidden flex items-center gap-2 px-4 py-2 border border-gray-300 rounded text-sm text-gray-700"
+        >
+          <SlidersHorizontal className="w-4 h-4" />
+          Фільтри
+          {activeFilters.length > 0 && (
+            <span className="bg-gray-900 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">
+              {activeFilters.length}
+            </span>
+          )}
+        </button>
       </div>
 
       {activeFilters.length > 0 && (
@@ -163,6 +176,45 @@ function SearchContent() {
           >
             Очистити фільтри
           </button>
+        </div>
+      )}
+
+      {filtersOpen && (
+        <div className="fixed inset-0 z-50 md:hidden">
+          <div className="absolute inset-0 bg-black/40" onClick={() => setFiltersOpen(false)} />
+          <div className="absolute right-0 top-0 bottom-0 w-72 bg-white flex flex-col">
+            <div className="flex items-center justify-between px-4 py-4 border-b border-gray-100">
+              <span className="text-sm font-semibold text-gray-900">Фільтри</span>
+              <button onClick={() => setFiltersOpen(false)} className="p-1 text-gray-500">
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+            <div className="flex-1 overflow-y-auto px-4 py-4">
+              {!!data?.facets.categories.length && (
+                <FacetList title="Категорія" items={data.facets.categories} paramKey="category" activeValue={category} />
+              )}
+              {!!data?.facets.brands.length && (
+                <FacetList title="Бренд" items={data.facets.brands} paramKey="brand" activeValue={brand} />
+              )}
+              {!!data?.facets.seasons.length && (
+                <FacetList title="Сезон" items={data.facets.seasons} paramKey="season" activeValue={season} />
+              )}
+              {!!data?.facets.sizes.length && (
+                <FacetList title="Розмір" items={data.facets.sizes} paramKey="size" activeValue={size} />
+              )}
+              {!!data?.facets.purposes.length && (
+                <FacetList title="Призначення" items={data.facets.purposes} paramKey="purpose" activeValue={purpose} />
+              )}
+            </div>
+            <div className="p-4 border-t border-gray-100">
+              <button
+                onClick={() => setFiltersOpen(false)}
+                className="w-full bg-gray-900 text-white py-3 text-sm font-semibold rounded"
+              >
+                Показати результати
+              </button>
+            </div>
+          </div>
         </div>
       )}
 

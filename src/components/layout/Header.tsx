@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { ShoppingCart, User, Heart, Search } from 'lucide-react'
+import { ShoppingCart, User, Heart, Search, Menu, X, ChevronDown } from 'lucide-react'
 import { useAuthStore } from '@/store/authStore'
 import { useQuery } from '@tanstack/react-query'
 import { getBasket } from '@/api/basketApi'
@@ -100,6 +100,8 @@ export default function Header() {
   const [activeNav, setActiveNav] = useState<string | null>(null)
   const [profileOpen, setProfileOpen] = useState(false)
   const [searchOpen, setSearchOpen] = useState(false)
+  const [mobileOpen, setMobileOpen] = useState(false)
+  const [mobileExpanded, setMobileExpanded] = useState<string | null>(null)
   const profileRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -136,9 +138,18 @@ export default function Header() {
     <>
     <header className="border-b border-gray-100 bg-white sticky top-0 z-50">
       <div className="max-w-7xl mx-auto px-4 flex items-center justify-between h-16">
-        <Link href="/" className="shrink-0">
-          <Logo />
-        </Link>
+        <div className="flex items-center gap-3">
+          <button
+            className="md:hidden text-gray-600 hover:text-gray-900 transition-colors p-1"
+            onClick={() => setMobileOpen(true)}
+            aria-label="Меню"
+          >
+            <Menu className="w-6 h-6" />
+          </button>
+          <Link href="/" className="shrink-0">
+            <Logo />
+          </Link>
+        </div>
 
         <nav className="hidden md:flex items-center gap-6">
           {navItems.map(item => (
@@ -172,7 +183,7 @@ export default function Header() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-5">
+        <div className="flex items-center gap-4 md:gap-5">
           <button
             onClick={() => setSearchOpen(true)}
             className="text-gray-600 hover:text-gray-900 transition-colors"
@@ -229,6 +240,72 @@ export default function Header() {
         </div>
       </div>
     </header>
+
+    {mobileOpen && (
+      <div className="fixed inset-0 z-50 md:hidden">
+        <div className="absolute inset-0 bg-black/40" onClick={() => setMobileOpen(false)} />
+        <div className="absolute left-0 top-0 bottom-0 w-72 bg-white flex flex-col overflow-y-auto">
+          <div className="flex items-center justify-between px-4 h-16 border-b border-gray-100">
+            <Link href="/" onClick={() => setMobileOpen(false)}>
+              <Logo />
+            </Link>
+            <button onClick={() => setMobileOpen(false)} className="p-1 text-gray-500">
+              <X className="w-5 h-5" />
+            </button>
+          </div>
+
+          <nav className="flex flex-col py-4 flex-1">
+            {navItems.map(item => (
+              <div key={item.href}>
+                <div className="flex items-center justify-between px-4">
+                  <Link
+                    href={item.href}
+                    onClick={() => setMobileOpen(false)}
+                    className="py-3 text-sm font-medium text-gray-900 flex-1"
+                  >
+                    {item.emoji} {item.label}
+                  </Link>
+                  {item.items.length > 0 && (
+                    <button
+                      onClick={() => setMobileExpanded(mobileExpanded === item.label ? null : item.label)}
+                      className="p-2 text-gray-400"
+                    >
+                      <ChevronDown className={`w-4 h-4 transition-transform ${mobileExpanded === item.label ? 'rotate-180' : ''}`} />
+                    </button>
+                  )}
+                </div>
+                {mobileExpanded === item.label && (
+                  <div className="bg-gray-50 px-4 pb-2">
+                    {item.items.map(sub => (
+                      <Link
+                        key={sub.slug}
+                        href={`${item.href}/${sub.slug}`}
+                        onClick={() => setMobileOpen(false)}
+                        className="block py-2 text-sm text-gray-600 border-b border-gray-100 last:border-0"
+                      >
+                        {sub.label}
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </div>
+            ))}
+          </nav>
+
+          <div className="border-t border-gray-100 p-4 space-y-2">
+            {authenticated ? (
+              <>
+                <Link href="/profile" onClick={() => setMobileOpen(false)} className="block py-2 text-sm text-gray-700">Профіль</Link>
+                <Link href="/profile/password" onClick={() => setMobileOpen(false)} className="block py-2 text-sm text-gray-700">Змінити пароль</Link>
+                <button onClick={() => { handleLogout(); setMobileOpen(false) }} className="block py-2 text-sm text-gray-500">Вийти</button>
+              </>
+            ) : (
+              <Link href="/login" onClick={() => setMobileOpen(false)} className="block py-2 text-sm font-medium text-gray-900">Увійти</Link>
+            )}
+          </div>
+        </div>
+      </div>
+    )}
 
     {searchOpen && <SearchOverlay onClose={() => setSearchOpen(false)} />}
   </>

@@ -65,11 +65,11 @@ export default function BasketPage() {
         </button>
       </div>
 
-      <div className="flex gap-10 items-start">
-        <div className="flex-1">
+      <div className="flex flex-col-reverse md:flex-row gap-6 md:gap-10 items-start">
+        <div className="flex-1 w-full">
           {basket.items.map(item => (
-            <div key={`${item.productId}-${item.size}`} className="flex gap-5 py-6 border-b border-gray-100">
-              <Link href={`/products/item/${item.productId}`} className="w-36 h-36 rounded-lg overflow-hidden shrink-0">
+            <div key={`${item.productId}-${item.size}`} className="flex gap-4 py-5 border-b border-gray-100">
+              <Link href={`/products/item/${item.productId}`} className="w-24 h-24 md:w-36 md:h-36 rounded-lg overflow-hidden shrink-0">
                 {item.imageUrl ? (
                   <img src={item.imageUrl} alt={item.productName} className="w-full h-full object-contain" />
                 ) : (
@@ -97,14 +97,14 @@ export default function BasketPage() {
                   <div className="flex items-center border border-gray-200 rounded-lg overflow-hidden">
                     <button
                       onClick={() => item.quantity === 1 ? remove({ productId: item.productId, size: item.size }) : updateQty({ ...item, quantity: item.quantity - 1 })}
-                      className="w-8 h-8 flex items-center justify-center text-gray-600 hover:bg-gray-50 transition-colors"
+                      className="w-10 h-10 flex items-center justify-center text-gray-600 hover:bg-gray-50 transition-colors"
                     >
                       −
                     </button>
                     <span className="w-8 text-center text-sm font-medium text-gray-900">{item.quantity}</span>
                     <button
                       onClick={() => updateQty({ ...item, quantity: item.quantity + 1 })}
-                      className="w-8 h-8 flex items-center justify-center text-gray-600 hover:bg-gray-50 transition-colors"
+                      className="w-10 h-10 flex items-center justify-center text-gray-600 hover:bg-gray-50 transition-colors"
                     >
                       +
                     </button>
@@ -116,8 +116,8 @@ export default function BasketPage() {
           ))}
         </div>
 
-        <div className="w-72 shrink-0">
-          <div className="border border-gray-100 rounded-xl p-6 sticky top-24">
+        <div className="w-full md:w-72 md:shrink-0">
+          <div className="border border-gray-100 rounded-xl p-6 md:sticky md:top-24">
             <h2 className="text-base font-semibold text-gray-900 mb-4">Підсумок</h2>
             <div className="space-y-2 mb-4">
               <div className="flex justify-between text-sm text-gray-500">
